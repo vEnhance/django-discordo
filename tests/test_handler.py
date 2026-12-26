@@ -320,6 +320,14 @@ class TestRequestBody:
         assert "upload" in desc
         assert "1234 bytes" in desc
 
+    def test_request_without_user(self):
+        """Errors before AuthenticationMiddleware have no request.user."""
+        request = FakeRequest()
+        del request.user
+        desc = self._description(request)
+        assert "/some/path/" in desc
+        assert "**User**" not in desc
+
 
 class TestGetUrl:
     def test_no_url_configured(self):

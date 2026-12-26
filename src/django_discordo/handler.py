@@ -177,8 +177,11 @@ class DiscordWebhookHandler(logging.Handler):
             s += f"> **Path** `{request.path}`\n"
             s += f"> **Content Type** {request.content_type}\n"
             s += f"> **Agent** {request.headers.get('User-Agent', 'Unknown')}\n"
-            if request.user.is_authenticated:
-                s += f"> **User** {getattr(request.user, 'username', 'wtf')}\n"
+            # request.user is missing if the error happened before
+            # AuthenticationMiddleware ran (e.g. DisallowedHost)
+            request_user = getattr(request, "user", None)
+            if request_user is not None and request_user.is_authenticated:
+                s += f"> **User** {getattr(request_user, 'username', 'wtf')}\n"
             try:
                 post, files = request.POST, request.FILES
             except Exception as e:  # noqa: BLE001
