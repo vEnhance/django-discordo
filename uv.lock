@@ -216,7 +216,7 @@ wheels = [
 
 [[package]]
 name = "django-discordo"
-version = "1.2.1"
+version = "1.2.2"
 source = { editable = "." }
 dependencies = [
     { name = "requests" },
